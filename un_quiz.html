@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UN Global Quiz - 10 Questions</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #e9f2f9;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 { color: #009edb; text-align: center; border-bottom: 2px solid #009edb; padding-bottom: 10px; }
+        .question-block {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-left: 5px solid #009edb;
+            background: #f9f9f9;
+            border-radius: 0 8px 8px 0;
+        }
+        .question-title { font-weight: bold; display: block; margin-bottom: 10px; color: #0056b3; }
+        label { display: block; margin: 5px 0; cursor: pointer; }
+        input[type="text"], select {
+            padding: 8px;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #009edb;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 18px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        button:hover { background-color: #0077a3; }
+        #result {
+            margin-top: 20px;
+            padding: 20px;
+            display: none;
+            text-align: center;
+            font-size: 20px;
+            border-radius: 8px;
+        }
+        .score-box { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="index.html" style="text-decoration:none; color:#009edb; font-weight:bold;">← Back to Home</a>
+    <h1>United Nations Expert Quiz</h1>
+    
+    <form id="quizForm">
+        <div class="question-block">
+            <span class="question-title">1. What is the official name of the organization?</span>
+            <label><input type="radio" name="q1" value="correct"> United Nations</label>
+            <label><input type="radio" name="q1" value="wrong"> United Countries</label>
+        </div>
+
+        <div class="question-block">
+            <span class="question-title">2. In which city is the UN Headquarters located?</span>
+            <select name="q2">
+                <option value="">-- Choose --</option>
+                <option value="correct">New York</option>
+                <option value="wrong">Washington</option>
+                <option value="wrong">Paris</option>
+            </select>
+        </div>
+
+        <div class="question-block">
+            <span class="question-title">3. How many official languages does the UN have?</span>
+            <label><input type="radio" name="q3" value="wrong"> 5</label>
+            <label><input type="radio" name="q3" value="correct"> 6</label>
+            <label><input type="radio" name="q3" value="wrong"> 10</label>
+        </div>
+
+        <div class="question-block">
+            <span class="question-title">4. Complete the term: "Human _____" (Права людини)</span>
+            <input type="text" id="q4" placeholder="Type here...">
+        </div>
+
+        <div class="question-block">
+            <span class="question-title">5. What is the main goal of the UN?</span>
+            <label><input type="radio" name="q5" value="correct"> To maintain world peace</label>
+            <label><input type="radio" name="q5" value="wrong"> To start wars</label>
+        </div>
+
+        <div class="question-block">
+            <span class="question-title">6. Which organ has 15 members (5 permanent)?</span>
+            <select name="q6">
+                <option value="">-- Choose --</option>
+                <option value="wrong">General Assembly</option>
+                <option value="correct">Security Council</option>
+            </select>
+        </div>
+
+        <div class="question-block">
+            <span class="question-title">7. What is the English word for "Миротворець"?</span>
+            <label><input type="radio" name="q7" value="correct"> Peacekeeper</label>
+            <label><input type="radio" name="q7" value="wrong"> Peacemaker</label>
+        </div>
+
+        <div class="question-block">
+            <span class="question-title">8. What is the opposite of "War"?</span>
+            <input type="text" id="q8" placeholder="Type here...">
+        </div>
+
+        <div class="question-block">
+            <span class="question-title">9. Is Ukraine a founding member of the UN?</span>
+            <label><input type="radio" name="q9" value="correct"> Yes</label>
+            <label><input type="radio" name="q9" value="wrong"> No</label>
+        </div>
+
+        <div class="question-block">
+            <span class="question-title">10. Who is the current Secretary-General (last name)?</span>
+            <select name="q10">
+                <option value="">-- Choose --</option>
+                <option value="correct">Guterres</option>
+                <option value="wrong">Ban Ki-moon</option>
+                <option value="wrong">Annan</option>
+            </select>
+        </div>
+
+        <button type="button" onclick="calculateResult()">Finish Quiz & See Results</button>
+    </form>
+
+    <div id="result" class="score-box"></div>
+</div>
+
+<script>
+    function calculateResult() {
+        let score = 0;
+        const form = document.forms['quizForm'];
+
+        // Логіка перевірки
+        if (form['q1'].value === "correct") score++;
+        if (form['q2'].value === "correct") score++;
+        if (form['q3'].value === "correct") score++;
+        if (document.getElementById('q4').value.toLowerCase().trim() === "rights") score++;
+        if (form['q5'].value === "correct") score++;
+        if (form['q6'].value === "correct") score++;
+        if (form['q7'].value === "correct") score++;
+        if (document.getElementById('q8').value.toLowerCase().trim() === "peace") score++;
+        if (form['q9'].value === "correct") score++;
+        if (form['q10'].value === "correct") score++;
+
+        // Виведення результату
+        const resultDiv = document.getElementById('result');
+        resultDiv.style.display = "block";
+        resultDiv.innerHTML = "Your score: " + score + " / 10<br>";
+        
+        if (score >= 8) {
+            resultDiv.innerHTML += "Excellent! You are a UN expert! 🌍🇺🇳";
+        } else if (score >= 5) {
+            resultDiv.innerHTML += "Good job! Keep learning! 📖";
+        } else {
+            resultDiv.innerHTML += "Try again to improve your knowledge. 🔄";
+        }
+    }
+</script>
+
+</body>
+</html>
